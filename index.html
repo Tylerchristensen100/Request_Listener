@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Listener</title>
+</head>
+<body>
+    <ul>
+        
+    </ul>
+
+
+    <script>
+        const socket = new WebSocket('ws://localhost:8080/ws');
+
+        socket.addEventListener('message', function (event) {
+            const data = JSON.parse(event.data);
+            console.log('Message from server ', data);
+            if (data.type == 'request_added') {
+                addRequest(data.data);
+            }
+        });
+
+        socket.addEventListener('open', function (event) {
+            console.log('WebSocket is connected.');
+        });
+
+        socket.addEventListener('close', function (event) {
+            console.log('WebSocket is closed.');
+        });
+
+        socket.addEventListener('error', function (event) {
+            console.error('WebSocket error:', event);
+        });
+
+
+
+        function addRequest(r) {
+            console.log(r);
+            const ul = document.querySelector('ul');
+            const li = document.createElement('li');
+            li.textContent = `${r.Method} ${r.Domain}${r.Path} | Address ${r.IPAddress} | Time ${new Date(r.timestamp).toLocaleString()}`;
+            ul.appendChild(li);
+        }
+
+
+
+
+
+    </script>
+</body>
+</html>

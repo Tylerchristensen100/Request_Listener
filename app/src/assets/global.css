@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  font-family: "Roboto Condensed", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  --background-color: #1e1e1e;
+  --text-color: #ffffff;
+  --primary-color: #48b8d3;
+  --secondary-color: #50e3c2;
+  --border-color: #333333;
+  --danger-color: #ff5100;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+dialog {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
