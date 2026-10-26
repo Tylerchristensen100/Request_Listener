@@ -4,7 +4,7 @@ WORKDIR /app
 COPY . .
 RUN go build -o server .
 
-FROM node:20-alpine AS vue-builder
+FROM node:24-alpine AS vue-builder
 WORKDIR /app
 COPY ./app .
 RUN npm install
